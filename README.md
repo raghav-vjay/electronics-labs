@@ -21,7 +21,7 @@
 
 ## Digital logic
 
-![FSM schematic in Logisim](docs/images/fsm-schematic.png)
+<img src="docs/images/fsm-schematic.png" width="520" alt="FSM schematic in Logisim">
 
 | Report | Circuit | Concepts |
 |---|---|---|
