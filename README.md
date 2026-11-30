@@ -1,34 +1,50 @@
-# Digital Design — Lab Reports
+# Electronics Labs: Digital Logic & Circuit Analysis
 
-Four digital-logic labs, from logic gates to a finite state machine. Each circuit was designed on paper, simulated in Logisim, then built on a breadboard.
+**Seven hands-on hardware labs, from transistor-level logic gates and finite state machines to RC/RL transients and analog filters.** Each circuit was predicted by hand, simulated, built on a breadboard and measured with lab instruments.
 
-| Course | Term | Type | Tools |
-|---|---|---|---|
-| IE1204 Digital Design, KTH | Autumn 2025 | Individual | Logisim, 74-series logic chips, MOSFETs, breadboard |
+`digital logic` · `CMOS` · `finite state machines` · `circuit analysis` · `filters` · `Logisim` · `QUCS` · `oscilloscope`
+
+<p>
+  <img src="docs/images/counter-7-segment-board.jpg" height="300" alt="Counter driving a 7-segment display on a breadboard">
+  <img src="docs/images/ac-measurement-breadboard.jpg" height="300" alt="Filter circuit under oscilloscope probes">
+</p>
+
+*Left: counter → decoder → diode logic → 7-segment display. Right: an RLC band-pass filter being measured.*
 
 ## Highlights
 
-- **From the transistor up:** the same logic function built from logic-gate chips and again from discrete transistors (CMOS).
-- **Minimised and compact:** K-maps and multiplexer-based logic used to reduce the number of chips.
-- **Sequential logic:** a finite state machine built with D flip-flops, and a counter-driven 7-segment display system.
-- **Debugging documented:** each report records what went wrong and how it was fixed (missing pull-down resistors on the switches, electrical noise, layout).
+- **From the transistor up:** the same logic function built from 74-series gate chips and again from discrete MOSFETs (CMOS).
+- **Sequential logic:** a four-state FSM built from D flip-flops, and a counter-driven 7-segment display system.
+- **Theory → simulation → hardware:** every analog circuit was predicted by hand, simulated in QUCS, built and measured.
+- **Measurement error handled properly:** uncertainty propagated from instrument specifications; e.g. the Arduino's output resistance was characterised as ≈ 49 Ω ± 2 Ω.
+- **Debugging documented:** each report records what went wrong and how it was fixed (missing pull-down resistors, electrical noise, layout).
 
-## Contents
+## Digital logic
+
+![FSM schematic in Logisim](docs/images/fsm-schematic.png)
 
 | Report | Circuit | Concepts |
 |---|---|---|
-| [lab1-combinational-logic.pdf](lab1-combinational-logic.pdf) | 3-input function built from logic-gate chips and from transistors (CMOS) | Boolean algebra, pull-up / pull-down networks |
-| [lab2-kmaps-and-multiplexers.pdf](lab2-kmaps-and-multiplexers.pdf) | 4-input function minimised with a K-map, then rebuilt around a multiplexer | K-maps, multiplexer-based logic |
-| [lab3-finite-state-machine.pdf](lab3-finite-state-machine.pdf) | Four-state finite state machine | State tables, D flip-flops, next-state logic |
-| [lab4-counter-and-7-segment-display.pdf](lab4-counter-and-7-segment-display.pdf) | Counter → 3:8 decoder → diode logic → 7-segment display | Counters, decoders, AND gates built from diodes |
+| [Combinational logic](digital-logic/lab1-combinational-logic.pdf) | 3-input function from logic-gate chips and from transistors | Boolean algebra, pull-up / pull-down networks |
+| [K-maps & multiplexers](digital-logic/lab2-kmaps-and-multiplexers.pdf) | 4-input function minimised, then rebuilt around a multiplexer | K-maps, MUX-based logic |
+| [Finite state machine](digital-logic/lab3-finite-state-machine.pdf) | Four-state FSM | State tables, D flip-flops, next-state logic |
+| [Counter & 7-segment display](digital-logic/lab4-counter-and-7-segment-display.pdf) | Counter → 3:8 decoder → diode logic → display | Counters, decoders, diode AND gates |
 
-## How to read
+## Circuit analysis
 
-Each PDF contains the truth tables, schematics, Logisim screenshots, photos of the breadboard build, and a short write-up of results and lessons learned.
+| Report | Circuit | Key method |
+|---|---|---|
+| [DC measurements](circuit-analysis/lab1-dc-measurements.pdf) | Resistor networks, Thévenin equivalents, LEDs in series / parallel | Kirchhoff's laws, error propagation |
+| [Time-dependent circuits](circuit-analysis/lab2-time-dependent-circuits.pdf) | RL and RC transients; diode rectifier with smoothing capacitor | Time constant τ: theory vs simulation vs oscilloscope |
+| [AC measurements](circuit-analysis/lab3-ac-measurements.pdf) | RL high-pass, RC low-pass, RLC band-pass filters | Transfer functions, cut-off frequency, Bode plots |
 
-## Notes & credits
+Each PDF contains schematics, simulations, photos of the build, measurements and a write-up of results.
 
-- Lab specifications were provided by the course. Personal details have been removed from the original report.
+**Tools:** Logisim · QUCS · Arduino Uno · multimeter · PicoScope oscilloscope · 74-series logic · MOSFETs
+
+## Background
+
+Completed individually in two KTH Royal Institute of Technology courses: **IE1204 Digital Design** (autumn 2025) and **IE1206 Embedded Electronics** (spring 2026). Lab specifications came from the courses; the designs, builds, measurements and reports are my own. Personal details have been removed from the reports.
 
 ---
-*Part of [Raghav Vijay's portfolio](https://github.com/raghav-vjay) · BSc Information and Communication Technology, KTH Royal Institute of Technology*
+*Raghav Vijay · BSc Information and Communication Technology, KTH · [github.com/raghav-vjay](https://github.com/raghav-vjay)*
